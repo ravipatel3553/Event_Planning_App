@@ -19,7 +19,7 @@ jobs:
           node-version: '18'
           cache: 'npm'
           cache-dependency-path: backend/package-lock.json
-      - run: npm ci
+      - run: npm i --legacy-peer-deps
       - run: npm run build --if-present
       - run: npm run lint --if-present
       - run: npm test --if-present
@@ -36,7 +36,7 @@ jobs:
           node-version: '18'
           cache: 'npm'
           cache-dependency-path: mobile-expo/package-lock.json
-      - run: npm ci
+      - run: npm i --legacy-peer-deps
       - run: npx expo doctor || true
       - run: npm test --if-present
 
